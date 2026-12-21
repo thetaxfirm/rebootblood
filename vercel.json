@@ -10,13 +10,31 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "crons": [
     {
       "path": "/api/scheduled/syncLinkArtemis",
       "schedule": "0 9 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/plasmapheresis",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/learn/plasmapheresis-tpe",
+      "destination": "/learn",
+      "permanent": true
     }
   ]
 }

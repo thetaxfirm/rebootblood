@@ -17,7 +17,6 @@ export const RESERVED_LEARN_SLUGS: readonly string[] = [
   "eboo-for-longevity",
   "eboo-for-lyme-disease",
   "eboo-for-mold-and-toxins",
-  "plasmapheresis-tpe",
   "uvbi-ultraviolet-blood-irradiation",
   "what-is-eboo-therapy",
 ];

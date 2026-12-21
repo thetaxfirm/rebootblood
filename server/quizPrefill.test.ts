@@ -14,20 +14,20 @@ describe("computeQuizPrefill — funnel pass-through", () => {
     expect(patch.notesLine).toBe(`${TIER_NOTE_PREFIX} EBO3 4.5L — Package of 3`);
   });
 
-  it("maps a plasmapheresis tier link to interest + tier note (no volume)", () => {
+  it("ignores the retired plasmapheresis interest from legacy links but keeps the tier note", () => {
     const patch = computeQuizPrefill(
       "?interest=plasmapheresis&tier=Plasmapheresis%20%E2%80%94%20Complete",
       CONDITIONS,
     );
     expect(patch.ebo3Volume).toBeUndefined();
-    expect(patch.treatmentInterest).toBe("plasmapheresis");
+    expect(patch.treatmentInterest).toBeUndefined();
     expect(patch.notesLine).toBe(`${TIER_NOTE_PREFIX} Plasmapheresis — Complete`);
   });
 
-  it("lets an explicit interest override the volume-implied EBO3 interest", () => {
+  it("keeps the volume-implied EBO3 interest when a legacy interest param is not offered", () => {
     const patch = computeQuizPrefill("?volume=6L&interest=both", CONDITIONS);
     expect(patch.ebo3Volume).toBe("6L");
-    expect(patch.treatmentInterest).toBe("both");
+    expect(patch.treatmentInterest).toBe("eboo");
   });
 
   it("defaults interest to eboo when only a volume is supplied", () => {

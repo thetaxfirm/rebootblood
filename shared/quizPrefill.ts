@@ -26,10 +26,10 @@ export type QuizPrefillPatch = {
   tierLabel?: string;
 };
 
+// "plasmapheresis"/"both" are no longer offered publicly; legacy links with those
+// params fall through to no prefill (the type keeps the values for stored data).
 const VALID_INTERESTS: readonly TreatmentInterestParam[] = [
   "eboo",
-  "plasmapheresis",
-  "both",
   "unsure",
 ];
 
