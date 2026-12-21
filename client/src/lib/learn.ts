@@ -107,7 +107,7 @@ export const PILLARS: LearnArticle[] = [
         a: "EBO3 has a defined screening process and absolute/relative contraindications (for example, G6PD deficiency is an absolute contraindication). See our EBO3/EBOO treatment page for the full safety and contraindication detail.",
       },
     ],
-    related: ["uvbi-ultraviolet-blood-irradiation", "eboo-comparison-guide", "plasmapheresis-tpe"],
+    related: ["uvbi-ultraviolet-blood-irradiation", "eboo-comparison-guide"],
   },
   {
     slug: "uvbi-ultraviolet-blood-irradiation",
@@ -156,45 +156,6 @@ export const PILLARS: LearnArticle[] = [
     related: ["ebo3-eboo-blood-therapy", "eboo-comparison-guide"],
   },
   {
-    slug: "plasmapheresis-tpe",
-    kind: "pillar",
-    category: "Foundations",
-    title: "Plasmapheresis & Therapeutic Plasma Exchange (TPE)",
-    excerpt:
-      "How therapeutic plasma exchange separates and replaces plasma to reduce circulating inflammatory and toxic load — and how it differs from EBO3.",
-    deck:
-      "A guide to plasmapheresis: what plasma exchange removes, the clinical path, and how it compares with blood ozone therapy.",
-    readMinutes: 7,
-    updated: UPDATED,
-    sections: [
-      {
-        heading: "What plasmapheresis does",
-        body: [
-          "Plasmapheresis, in its therapeutic plasma exchange (TPE) form, separates the liquid plasma from your blood cells, removes a portion of that plasma along with substances dissolved in it, and returns your cells with a replacement fluid. The goal is to reduce the circulating load of inflammatory mediators, antibodies, and certain toxins.",
-          "Where EBO3 treats the blood in place by filtering, oxygenating, and irradiating it, plasmapheresis physically removes and replaces plasma. The two approaches address overlapping goals through different mechanisms, which is why some programs offer both.",
-        ],
-      },
-      {
-        heading: "The clinical path",
-        body: [
-          "A plasmapheresis program generally follows a path of evaluation and screening, the exchange procedure itself, monitoring, and follow-up. Sessions are performed by licensed clinicians with appropriate monitoring, and candidacy is determined individually.",
-          "As with EBO3, plasmapheresis offered in a wellness setting is investigational for general health optimization and is not a substitute for medically indicated apheresis prescribed for specific diagnoses.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "Is plasmapheresis better than EBO3?",
-        a: "Neither is universally 'better' — they work differently. The right choice depends on your goals and clinical picture, which is what the consultation and eligibility screening are for.",
-      },
-      {
-        q: "Can I do both?",
-        a: "Some patients are candidates for a combined plan. This is a clinical decision made with the care team.",
-      },
-    ],
-    related: ["ebo3-eboo-blood-therapy", "eboo-comparison-guide"],
-  },
-  {
     slug: "eboo-comparison-guide",
     kind: "pillar",
     category: "Comparisons",
@@ -217,7 +178,7 @@ export const PILLARS: LearnArticle[] = [
         heading: "The practical distinctions",
         body: [
           "An ozone IV or major autohemotherapy (MAH) treats a small fixed volume of blood that is mixed with ozone and reinfused — simple and quick, but limited in volume. Extracorporeal approaches (EBOO/EBO2) run blood through a continuous circuit so that a much larger volume can be oxygenated and ozonated in one session.",
-          "EBO3, as used here, extends the extracorporeal approach by adding whole-blood filtration through a high-flux membrane and an integrated UVBI stage. Plasmapheresis is different again: it removes and replaces plasma rather than treating the blood in place.",
+          "EBO3, as used here, extends the extracorporeal approach by adding whole-blood filtration through a high-flux membrane and an integrated UVBI stage.",
         ],
       },
       {
@@ -238,7 +199,7 @@ export const PILLARS: LearnArticle[] = [
         a: "UVBI is integrated in the EBO3 protocol via a 5-lamp light chamber. Ozone IVs and basic EBOO setups typically do not include UVBI.",
       },
     ],
-    related: ["ebo3-eboo-blood-therapy", "uvbi-ultraviolet-blood-irradiation", "plasmapheresis-tpe"],
+    related: ["ebo3-eboo-blood-therapy", "uvbi-ultraviolet-blood-irradiation"],
   },
 ];
 
@@ -341,7 +302,7 @@ export const SPOKES: LearnArticle[] = [
         a: "Any immune-modulating approach must be assessed individually. That is why screening and clinician oversight are required before considering EBO3.",
       },
     ],
-    related: ["ebo3-eboo-blood-therapy", "plasmapheresis-tpe"],
+    related: ["ebo3-eboo-blood-therapy"],
   },
   {
     slug: "eboo-for-cardiovascular",
