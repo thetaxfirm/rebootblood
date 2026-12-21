@@ -91,6 +91,7 @@ export const NAV_LINKS = [
   { label: "EBO3 / EBOO", href: "/eboo" },
   { label: "Learning Center", href: "/learn" },
   { label: "Eligibility Quiz", href: "/eligibility" },
+  { label: "Locations", href: "/locations" },
   { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/#contact" },
 ] as const;

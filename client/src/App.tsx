@@ -11,6 +11,7 @@ import EbooLasVegas from "./pages/EbooLasVegas";
 import Eligibility from "./pages/Eligibility";
 import Admin from "./pages/Admin";
 import Learn from "./pages/Learn";
+import Locations from "./pages/Locations";
 import Partners from "./pages/Partners";
 import Calculator from "./pages/Calculator";
 import { Privacy, Terms } from "./pages/Legal";
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/eboo" component={Eboo} />
       <Route path="/eboo/cost" component={EbooCost} />
       <Route path="/eboo/las-vegas" component={EbooLasVegas} />
+      <Route path="/locations" component={Locations} />
       {/* Legacy URL: the plasmapheresis page was removed */}
       <Route path="/plasmapheresis">{() => <Redirect to="/" />}</Route>
       <Route path="/eligibility" component={Eligibility} />
