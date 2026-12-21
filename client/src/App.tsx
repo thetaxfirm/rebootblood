@@ -1,14 +1,13 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Eboo from "./pages/Eboo";
 import EbooCost from "./pages/EbooCost";
 import EbooLasVegas from "./pages/EbooLasVegas";
-import Plasmapheresis from "./pages/Plasmapheresis";
 import Eligibility from "./pages/Eligibility";
 import Admin from "./pages/Admin";
 import Learn from "./pages/Learn";
@@ -23,7 +22,8 @@ function Router() {
       <Route path="/eboo" component={Eboo} />
       <Route path="/eboo/cost" component={EbooCost} />
       <Route path="/eboo/las-vegas" component={EbooLasVegas} />
-      <Route path="/plasmapheresis" component={Plasmapheresis} />
+      {/* Legacy URL: the plasmapheresis page was removed */}
+      <Route path="/plasmapheresis">{() => <Redirect to="/" />}</Route>
       <Route path="/eligibility" component={Eligibility} />
       <Route path="/learn" component={Learn} />
       <Route path="/learn/:slug" component={Learn} />

@@ -12,7 +12,7 @@ import SiteLayout, { Eyebrow } from "@/components/site/SiteLayout";
 import CtaBand from "@/components/site/CtaBand";
 import ContactSection from "@/components/site/ContactSection";
 import { useSeo, buildFaqJsonLd } from "@/hooks/useSeo";
-import { ASSETS, EBO3_VOLUME_TIERS, PLASMAPHERESIS_TIERS } from "@/lib/site";
+import { ASSETS, EBO3_VOLUME_TIERS } from "@/lib/site";
 
 const money = (n: number) => `$${n.toLocaleString()}`;
 
@@ -129,8 +129,7 @@ export default function EbooCost() {
             </table>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Package prices reflect the total for the full series. Plasmapheresis is priced separately
-            (Core {PLASMAPHERESIS_TIERS[0].price}, Complete {PLASMAPHERESIS_TIERS[1].price}).
+            Package prices reflect the total for the full series.
           </p>
         </div>
       </section>

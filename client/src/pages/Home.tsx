@@ -8,14 +8,13 @@ import {
   Sparkles,
   Microscope,
   HeartPulse,
-  CheckCircle2,
   Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout, { Eyebrow } from "@/components/site/SiteLayout";
 import GuideCapture from "@/components/site/GuideCapture";
 import ContactSection from "@/components/site/ContactSection";
-import { ASSETS, SITE, PLASMAPHERESIS_TIERS, EBO3_VOLUME_TIERS } from "@/lib/site";
+import { ASSETS, SITE, EBO3_VOLUME_TIERS } from "@/lib/site";
 import { useTierCta } from "@/hooks/useTierCta";
 import { useSeo } from "@/hooks/useSeo";
 
@@ -91,9 +90,9 @@ export default function Home() {
   const [, navigate] = useLocation();
   const fireTierCta = useTierCta();
   useSeo({
-    title: "rEBOOtBlood — Advanced EBOO & Plasmapheresis Blood Therapy",
+    title: "rEBOOtBlood — Advanced EBO3 / EBOO Blood Therapy",
     description:
-      "Advanced EBO3 / EBOO ozone blood therapy and therapeutic plasmapheresis — dialysis-style procedures designed to modulate inflammation and support immunity.",
+      "Advanced EBO3 / EBOO ozone blood therapy — a dialysis-style procedure designed to modulate inflammation and support immunity.",
   });
   return (
     <SiteLayout>
@@ -116,9 +115,9 @@ export default function Home() {
               <span className="text-gradient-garnet">Restore your vitality.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Advanced EBO3 / EBOO ozone blood therapy and therapeutic plasmapheresis — dialysis-style
-              procedures designed to modulate inflammation, support immune function, and advance whole-body
-              wellness at the cellular level.
+              Advanced EBO3 / EBOO ozone blood therapy — a dialysis-style procedure designed to modulate
+              inflammation, support immune function, and advance whole-body wellness at the cellular
+              level.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button
@@ -164,19 +163,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DUAL TREATMENT OVERVIEW */}
+      {/* TREATMENT OVERVIEW */}
       <section className="relative py-20 md:py-28">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Two Advanced Therapies</Eyebrow>
+            <Eyebrow>Advanced Blood Therapy</Eyebrow>
             <h2 className="mt-3 text-4xl md:text-5xl">One destination for blood-level renewal</h2>
             <p className="mt-5 text-muted-foreground">
-              Whether your focus is detoxification, inflammation, immunity, or longevity, our two flagship
-              therapies work at the level of the blood itself — and can be combined into a personalized program.
+              Whether your focus is detoxification, inflammation, immunity, or longevity, our flagship
+              EBO3 / EBOO therapy works at the level of the blood itself — tailored into a personalized program.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-7 md:grid-cols-2">
+          <div className="mx-auto mt-14 grid max-w-xl gap-7">
             <TreatmentCard
               tone="garnet"
               eyebrow="Ozone · Oxygen · UVBI"
@@ -189,19 +188,6 @@ export default function Home() {
                 "Targets inflammation, immunity, and detox",
               ]}
               href="/eboo"
-            />
-            <TreatmentCard
-              tone="gold"
-              eyebrow="Therapeutic Plasma Exchange"
-              title="Plasmapheresis"
-              image={ASSETS.plasmaAbstract}
-              body="A therapeutic plasma exchange that separates and removes plasma carrying inflammatory mediators, autoantibodies, and accumulated toxins — replacing it to effectively 'reset' the fluid your cells live in."
-              points={[
-                "Separates and replaces plasma volume",
-                "Core and Complete program tiers",
-                "Supports autoimmune, detox, and longevity goals",
-              ]}
-              href="/plasmapheresis"
             />
           </div>
         </div>
@@ -274,79 +260,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PLASMAPHERESIS PRICING TIERS */}
-      <section className="border-t border-border/70 bg-card/20 py-20 md:py-28">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow tone="gold">Plasmapheresis Programs</Eyebrow>
-            <h2 className="mt-3 text-4xl md:text-5xl">Choose Core or Complete</h2>
-            <p className="mt-5 text-muted-foreground">
-              Two therapeutic plasma exchange programs — start with a single foundational exchange, or commit to a
-              comprehensive multi-session protocol with an optional EBO3 add-on.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-14 grid max-w-4xl gap-7 md:grid-cols-2">
-            {PLASMAPHERESIS_TIERS.map((tier) => (
-              <div
-                key={tier.name}
-                className={`relative flex flex-col rounded-2xl border bg-card/60 p-8 ${
-                  tier.featured ? "border-[color:var(--gold)]/60" : "border-border"
-                }`}
-              >
-                {tier.featured && (
-                  <span className="absolute right-6 top-6 rounded-full border border-[color:var(--gold)]/50 bg-[color:var(--gold)]/10 px-3 py-1 text-xs font-medium text-[color:var(--gold)]">
-                    Most comprehensive
-                  </span>
-                )}
-                <h3 className="text-2xl">{tier.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{tier.tagline}</p>
-                <p className="mt-5 text-4xl font-medium">{tier.price}</p>
-                <ul className="mt-6 space-y-3">
-                  {tier.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--gold)]" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-col gap-2 pt-7">
-                  <Button
-                      variant={tier.featured ? "default" : "outline"}
-                      className={`btn-press w-full ${tier.featured ? "" : "border-border bg-background/40"}`}
-                      onClick={() => {
-                        fireTierCta(`Plasmapheresis — ${tier.name}`, "book", "plasmapheresis");
-                        goToContact(
-                          navigate,
-                          `interest=plasmapheresis&tier=${encodeURIComponent(`Plasmapheresis — ${tier.name}`)}`,
-                        );
-                      }}
-                    >
-                      Book this tier
-                    </Button>
-                  <Link href="/plasmapheresis#pricing">
-                    <Button variant="ghost" className="btn-press w-full text-muted-foreground hover:text-foreground">
-                      View {tier.name} details <ArrowRight className="ml-1.5 h-4 w-4" />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted-foreground">
-            Final pricing and protocol are confirmed during your consultation and may vary based on your
-            individualized plan. See the Plasmapheresis page for full details.
-          </p>
-        </div>
-      </section>
-
       {/* VALUE STRIP */}
       <section className="border-y border-border/70 bg-card/30 py-16">
         <div className="container grid gap-10 sm:grid-cols-3">
           {[
             { icon: Droplets, title: "Whole-blood approach", body: "Therapies that work systemically, at the level of the blood and plasma — not just symptom by symptom." },
             { icon: ShieldCheck, title: "Safety at every step", body: "Comprehensive screening including G6PD status, medical history, and contraindication review before any session." },
-            { icon: Activity, title: "Personalized protocols", body: "Programs tailored to your goals and labs, with the option to combine EBO3 and plasmapheresis." },
+            { icon: Activity, title: "Personalized protocols", body: "Programs tailored to your goals and labs, built around your personalized EBO3 protocol." },
           ].map(({ icon: Icon, title, body }) => (
             <div key={title}>
               <span className="grid h-12 w-12 place-items-center rounded-xl border border-border bg-background/50">

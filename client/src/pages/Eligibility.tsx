@@ -125,9 +125,9 @@ function RadioRow({
 
 export default function Eligibility() {
   useSeo({
-    title: "Eligibility Quiz — EBO3 / EBOO & Plasmapheresis — rEBOOtBlood",
+    title: "Eligibility Quiz — EBO3 / EBOO — rEBOOtBlood",
     description:
-      "Take a few minutes to see whether EBO3 / EBOO ozone therapy or therapeutic plasmapheresis may fit your goals. Our care team reviews every inquiry individually.",
+      "Take a few minutes to see whether EBO3 / EBOO ozone therapy may fit your goals. Our care team reviews every inquiry individually.",
   });
   const [location, navigate] = useLocation();
   const [step, setStep] = useState(0);
@@ -458,8 +458,6 @@ export default function Eligibility() {
                   onChange={(v) => set("treatmentInterest", v as TreatmentInterest)}
                   options={[
                     { value: "eboo", label: "EBO3 / EBOO" },
-                    { value: "plasmapheresis", label: "Plasmapheresis" },
-                    { value: "both", label: "Both" },
                     { value: "unsure", label: "Not sure yet" },
                   ]}
                 />
@@ -556,7 +554,7 @@ export default function Eligibility() {
                   <label className="flex items-start gap-3">
                     <Checkbox checked={f.consentTreatmentInfo} onCheckedChange={(v) => set("consentTreatmentInfo", !!v)} className="mt-0.5" />
                     <span className="text-sm text-muted-foreground">
-                      I understand the information provided about EBO3 / EBOO and plasmapheresis is educational
+                      I understand the information provided about EBO3 / EBOO is educational
                       only, is not medical advice, and that formal informed consent is reviewed and signed with a
                       licensed provider before any procedure.
                     </span>
