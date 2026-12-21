@@ -1,7 +1,7 @@
 /**
  * Pure helper that removes OAuth / auth-callback query params from a URL so they
  * do not linger in the browser address bar after a sign-in redirect (e.g.
- * `https://www.rebootblood.clinic/?code=2SaXmUeEdFdqk5n7eMrn9f`).
+ * `https://www.rebootblood.com/?code=2SaXmUeEdFdqk5n7eMrn9f`).
  *
  * Kept framework-free and side-effect-free so it can be unit tested and reused.
  * The caller is responsible for applying the result via `history.replaceState`.

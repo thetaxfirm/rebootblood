@@ -3,21 +3,21 @@ import type { Request, Response, NextFunction } from "express";
 /**
  * Canonical host enforcement.
  *
- * We want `www.rebootblood.clinic` to be the single canonical host. Both the
- * apex (`rebootblood.clinic`) and `www` terminate at Manus hosting with valid
+ * We want `www.rebootblood.com` to be the single canonical host. Both the
+ * apex (`rebootblood.com`) and `www` terminate at Manus hosting with valid
  * certs, but search engines should only see one. This pure helper decides
  * whether a request to the apex should be 301-redirected to the www host.
  *
  * Rules:
- * - Only the bare apex `rebootblood.clinic` (optionally with a port) is
- *   redirected to `www.rebootblood.clinic`, preserving path + query.
- * - `www.rebootblood.clinic` is left untouched (it is canonical).
+ * - Only the bare apex `rebootblood.com` (optionally with a port) is
+ *   redirected to `www.rebootblood.com`, preserving path + query.
+ * - `www.rebootblood.com` is left untouched (it is canonical).
  * - All other hosts (localhost, *.manus.space preview/deploy domains, etc.)
  *   are left untouched so dev/preview and the platform domains keep working.
  */
 
-const APEX = "rebootblood.clinic";
-const CANONICAL_HOST = "www.rebootblood.clinic";
+const APEX = "rebootblood.com";
+const CANONICAL_HOST = "www.rebootblood.com";
 
 /**
  * Given a Host header and the original request URL (path + query), return the
@@ -29,7 +29,7 @@ export function canonicalRedirectTarget(
 ): string | null {
   if (!hostHeader) return null;
 
-  // Strip any port (e.g. "rebootblood.clinic:443") and normalize case.
+  // Strip any port (e.g. "rebootblood.com:443") and normalize case.
   const host = hostHeader.split(":")[0]!.trim().toLowerCase();
 
   if (host !== APEX) return null;

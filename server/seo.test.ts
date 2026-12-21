@@ -1,15 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, toAbsoluteUrl } from "../shared/seo";
 
-const SITE = "https://www.rebootblood.clinic";
+const SITE = "https://www.rebootblood.com";
 
 describe("toAbsoluteUrl", () => {
   it("prefixes a root-relative path with the site origin", () => {
-    expect(toAbsoluteUrl("/learn", SITE)).toBe("https://www.rebootblood.clinic/learn");
+    expect(toAbsoluteUrl("/learn", SITE)).toBe("https://www.rebootblood.com/learn");
   });
 
   it("adds a leading slash when the path is missing one", () => {
-    expect(toAbsoluteUrl("learn/x", SITE)).toBe("https://www.rebootblood.clinic/learn/x");
+    expect(toAbsoluteUrl("learn/x", SITE)).toBe("https://www.rebootblood.com/learn/x");
   });
 
   it("leaves an already-absolute http(s) URL untouched", () => {
@@ -18,7 +18,7 @@ describe("toAbsoluteUrl", () => {
   });
 
   it("tolerates a trailing slash on the site origin", () => {
-    expect(toAbsoluteUrl("/x", SITE + "/")).toBe("https://www.rebootblood.clinic/x");
+    expect(toAbsoluteUrl("/x", SITE + "/")).toBe("https://www.rebootblood.com/x");
   });
 });
 
@@ -40,8 +40,8 @@ describe("buildBreadcrumbJsonLd", () => {
     const ld = buildBreadcrumbJsonLd(crumbs, SITE);
     const items = ld.itemListElement as Array<{ position: number; name: string; item: string }>;
     expect(items.map((i) => i.position)).toEqual([1, 2, 3]);
-    expect(items[0].item).toBe("https://www.rebootblood.clinic/");
-    expect(items[2].item).toBe("https://www.rebootblood.clinic/learn/is-eboo-therapy-safe-fda-risks");
+    expect(items[0].item).toBe("https://www.rebootblood.com/");
+    expect(items[2].item).toBe("https://www.rebootblood.com/learn/is-eboo-therapy-safe-fda-risks");
     expect(items[1].name).toBe("Learning Center");
   });
 

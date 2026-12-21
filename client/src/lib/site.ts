@@ -1,9 +1,9 @@
 /** Central brand + contact constants and shared asset paths for the site. */
 export const SITE = {
   name: "rEBOOtBlood",
-  domain: "rebootblood.clinic",
+  domain: "rebootblood.com",
   /** Canonical absolute base URL (bound custom domain) for JSON-LD / sitemap. */
-  url: "https://www.rebootblood.clinic",
+  url: "https://www.rebootblood.com",
   email: "care@rebootblood.clinic",
   emailHref: "mailto:care@rebootblood.clinic",
   deviceName: "EBOO O3 Research Device 2026",
@@ -22,7 +22,7 @@ export const LOCAL_BUSINESS_JSONLD: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
   name: "rEBOOtBlood — EBOO Therapy Las Vegas",
-  url: "https://www.rebootblood.clinic/eboo/las-vegas",
+  url: "https://www.rebootblood.com/eboo/las-vegas",
   email: "care@rebootblood.clinic",
   medicalSpecialty: "Hematology",
   areaServed: [

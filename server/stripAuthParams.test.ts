@@ -28,17 +28,17 @@ describe("stripAuthParamsFromUrl", () => {
   it("removes the code param from an absolute root URL", () => {
     expect(
       stripAuthParamsFromUrl(
-        "https://www.rebootblood.clinic/?code=2SaXmUeEdFdqk5n7eMrn9f",
+        "https://www.rebootblood.com/?code=2SaXmUeEdFdqk5n7eMrn9f",
       ),
-    ).toBe("https://www.rebootblood.clinic/");
+    ).toBe("https://www.rebootblood.com/");
   });
 
   it("removes the full set of auth params but keeps other query params", () => {
     expect(
       stripAuthParamsFromUrl(
-        "https://www.rebootblood.clinic/eligibility?code=x&state=y&interest=eboo&volume=4.5L",
+        "https://www.rebootblood.com/eligibility?code=x&state=y&interest=eboo&volume=4.5L",
       ),
-    ).toBe("https://www.rebootblood.clinic/eligibility?interest=eboo&volume=4.5L");
+    ).toBe("https://www.rebootblood.com/eligibility?interest=eboo&volume=4.5L");
   });
 
   it("preserves the path and hash fragment", () => {

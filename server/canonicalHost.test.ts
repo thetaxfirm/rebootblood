@@ -3,31 +3,31 @@ import { canonicalRedirectTarget } from "./_core/canonicalHost";
 
 describe("canonicalRedirectTarget", () => {
   it("redirects bare apex to www, preserving path", () => {
-    expect(canonicalRedirectTarget("rebootblood.clinic", "/learn")).toBe(
-      "https://www.rebootblood.clinic/learn"
+    expect(canonicalRedirectTarget("rebootblood.com", "/learn")).toBe(
+      "https://www.rebootblood.com/learn"
     );
   });
 
   it("preserves query string and deep paths", () => {
     expect(
-      canonicalRedirectTarget("rebootblood.clinic", "/learn/eboo-uv-light-therapy-explained?ref=x")
-    ).toBe("https://www.rebootblood.clinic/learn/eboo-uv-light-therapy-explained?ref=x");
+      canonicalRedirectTarget("rebootblood.com", "/learn/eboo-uv-light-therapy-explained?ref=x")
+    ).toBe("https://www.rebootblood.com/learn/eboo-uv-light-therapy-explained?ref=x");
   });
 
   it("handles apex with an explicit port", () => {
-    expect(canonicalRedirectTarget("rebootblood.clinic:443", "/")).toBe(
-      "https://www.rebootblood.clinic/"
+    expect(canonicalRedirectTarget("rebootblood.com:443", "/")).toBe(
+      "https://www.rebootblood.com/"
     );
   });
 
   it("is case-insensitive on the host", () => {
-    expect(canonicalRedirectTarget("ReBootBlood.Clinic", "/")).toBe(
-      "https://www.rebootblood.clinic/"
+    expect(canonicalRedirectTarget("ReBootBlood.Com", "/")).toBe(
+      "https://www.rebootblood.com/"
     );
   });
 
   it("does NOT redirect the canonical www host", () => {
-    expect(canonicalRedirectTarget("www.rebootblood.clinic", "/learn")).toBeNull();
+    expect(canonicalRedirectTarget("www.rebootblood.com", "/learn")).toBeNull();
   });
 
   it("does NOT redirect manus.space preview/deploy hosts", () => {
@@ -46,8 +46,8 @@ describe("canonicalRedirectTarget", () => {
   });
 
   it("defaults empty path to root", () => {
-    expect(canonicalRedirectTarget("rebootblood.clinic", "")).toBe(
-      "https://www.rebootblood.clinic/"
+    expect(canonicalRedirectTarget("rebootblood.com", "")).toBe(
+      "https://www.rebootblood.com/"
     );
   });
 });
