@@ -45,13 +45,11 @@ export const LOCAL_BUSINESS_JSONLD: Record<string, unknown> = {
   availableService: [
     { "@type": "MedicalProcedure", name: "EBOO ozone blood therapy" },
     { "@type": "MedicalProcedure", name: "EBO3 whole-blood filtration & UVBI" },
-    { "@type": "MedicalProcedure", name: "Therapeutic plasmapheresis (TPE)" },
   ],
 };
 
 export const ASSETS = {
   heroAbstract: "/manus-storage/hero_blood_abstract_91aac753.png",
-  plasmaAbstract: "/manus-storage/plasma_abstract_c523d8bc.png",
   clinicInterior: "/manus-storage/clinic_interior_13ed0b23.png",
   ctaBand: "/manus-storage/cta_band_7f242402.png",
   device: "/manus-storage/eboo_device_real_812e4903.png",
@@ -66,45 +64,6 @@ export const ASSETS = {
 export const PARTNER_PROGRAM: { defaultRevenueSharePct: number } = {
   defaultRevenueSharePct: 30,
 };
-
-/**
- * Plasmapheresis program tiers — single source of truth shared by the
- * Plasmapheresis page and the Home page pricing section so prices stay in sync.
- */
-export type PlasmaTier = {
-  name: string;
-  price: string;
-  tagline: string;
-  points: string[];
-  featured: boolean;
-};
-
-export const PLASMAPHERESIS_TIERS: PlasmaTier[] = [
-  {
-    name: "Core",
-    price: "$6,500",
-    tagline: "A foundational single-exchange program",
-    points: [
-      "Consultation & baseline labs",
-      "One therapeutic plasma exchange",
-      "In-session monitoring",
-      "Follow-up review",
-    ],
-    featured: false,
-  },
-  {
-    name: "Complete",
-    price: "$18,000",
-    tagline: "A comprehensive multi-session program",
-    points: [
-      "Full diagnostic workup",
-      "A series of plasma exchanges",
-      "Optional EBO3 add-on",
-      "Concierge follow-up & optimization",
-    ],
-    featured: true,
-  },
-];
 
 /**
  * EBO3 / EBOO session pricing by blood-volume tier — single source of truth
@@ -130,7 +89,6 @@ export const EBO3_VOLUME_TIERS: Ebo3VolumeTier[] = [
 
 export const NAV_LINKS = [
   { label: "EBO3 / EBOO", href: "/eboo" },
-  { label: "Plasmapheresis", href: "/plasmapheresis" },
   { label: "Learning Center", href: "/learn" },
   { label: "Eligibility Quiz", href: "/eligibility" },
   { label: "Partners", href: "/partners" },

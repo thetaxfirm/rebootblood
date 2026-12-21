@@ -53,13 +53,13 @@ export default function GuideCapture() {
                 The Complete Guide to Advanced Blood Therapies
               </h2>
               <p className="mt-4 max-w-md text-muted-foreground">
-                A clear, physician-informed overview of EBO3 / EBOO and plasmapheresis — how they work, who
-                they may help, safety and screening, what to expect, and how to prepare. Talk to our team and
+                A clear, physician-informed overview of EBO3 / EBOO — how it works, who
+                it may help, safety and screening, what to expect, and how to prepare. Talk to our team and
                 we'll send it to you.
               </p>
               <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
                 {[
-                  "How EBO3 / EBOO and plasmapheresis differ",
+                  "How EBO3 / EBOO works, step by step",
                   "Safety, screening, and contraindications explained",
                   "What a typical session and protocol looks like",
                 ].map((t) => (

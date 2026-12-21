@@ -15,7 +15,7 @@ export default function SiteFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Advanced EBO3 / EBOO ozone blood therapy and therapeutic plasmapheresis, delivered with a
+              Advanced EBO3 / EBOO ozone blood therapy, delivered with a
               premium, safety-first standard of care.
             </p>
             <div className="mt-5 flex flex-col gap-2 text-sm">
@@ -71,7 +71,7 @@ export default function SiteFooter() {
           <p>
             <strong className="text-foreground/90">FDA disclaimer.</strong> These statements and therapies have
             not been evaluated by the U.S. Food and Drug Administration. The services described are not intended
-            to diagnose, treat, cure, or prevent any disease. EBOO, EBO3, ozone, UVBI, and plasmapheresis
+            to diagnose, treat, cure, or prevent any disease. EBOO, EBO3, ozone, and UVBI
             services are offered as supportive wellness and research-oriented procedures and are not a
             substitute for emergency care or treatment from your primary medical team.
           </p>

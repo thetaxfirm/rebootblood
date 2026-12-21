@@ -72,9 +72,9 @@ function BlogSection() {
 function LearnIndex() {
   const [, navigate] = useLocation();
   useSeo({
-    title: "Learning Center — EBO3, EBOO, UVBI & Plasmapheresis | rEBOOtBlood",
+    title: "Learning Center — EBO3, EBOO & UVBI | rEBOOtBlood",
     description:
-      "Clear, honest, non-promotional education on EBO3, EBOO, UVBI, and therapeutic plasmapheresis — the science and how these therapies are being studied.",
+      "Clear, honest, non-promotional education on EBO3, EBOO, and UVBI — the science and how these therapies are being studied.",
     jsonLd: buildBreadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Learning Center", path: "/learn" },
@@ -95,7 +95,7 @@ function LearnIndex() {
               Understand the science <span className="text-gradient-garnet">before you decide</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Clear, honest, non-promotional education on EBO3, EBOO, UVBI, and plasmapheresis — and how they are being
+              Clear, honest, non-promotional education on EBO3, EBOO, and UVBI — and how they are being
               explored for specific health concerns. No hype, no disease claims.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -25,7 +25,7 @@ const INTEREST_LABELS: Record<TreatmentInterest, string> = {
   unsure: "Not sure yet",
 };
 
-const VALID_INTERESTS: TreatmentInterest[] = ["eboo", "plasmapheresis", "both", "unsure"];
+const VALID_INTERESTS: TreatmentInterest[] = ["eboo", "unsure"];
 
 function readBookingParams(searchStr: string) {
   const params = new URLSearchParams(searchStr || (typeof window !== "undefined" ? window.location.search : ""));
@@ -123,7 +123,7 @@ export default function ContactSection() {
           <p className="eyebrow text-[color:var(--gold)]">Request an Appointment</p>
           <h2 className="mt-3 text-4xl md:text-5xl">Begin with a private consultation</h2>
           <p className="mt-5 max-w-md text-muted-foreground">
-            Speak with our care team about EBO3 / EBOO and plasmapheresis. We'll review your goals, answer
+            Speak with our care team about EBO3 / EBOO. We'll review your goals, answer
             your questions, and determine whether you're a candidate — with safety screening at every step.
           </p>
 
@@ -191,8 +191,6 @@ export default function ContactSection() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="eboo">{INTEREST_LABELS.eboo}</SelectItem>
-                    <SelectItem value="plasmapheresis">{INTEREST_LABELS.plasmapheresis}</SelectItem>
-                    <SelectItem value="both">{INTEREST_LABELS.both}</SelectItem>
                     <SelectItem value="unsure">{INTEREST_LABELS.unsure}</SelectItem>
                   </SelectContent>
                 </Select>

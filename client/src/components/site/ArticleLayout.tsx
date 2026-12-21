@@ -141,7 +141,7 @@ export default function ArticleLayout({ article }: { article: LearnArticle }) {
             {/* Non-claim / educational disclaimer */}
             <div className="rounded-xl border border-border bg-card/50 p-5 text-sm leading-relaxed text-muted-foreground">
               <strong className="text-foreground">Educational information only.</strong> This article is provided for
-              general education and is not medical advice. EBO3, EBOO, UVBI, and plasmapheresis are investigational,
+              general education and is not medical advice. EBO3, EBOO, and UVBI are investigational,
               research-stage therapies and are not FDA-approved to diagnose, treat, cure, or prevent any disease.
               Individual results vary. Always consult a qualified clinician and do not change prescribed care based on
               this page.

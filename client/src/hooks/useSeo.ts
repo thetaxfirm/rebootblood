@@ -9,9 +9,9 @@ import {
 
 /** Canonical origin — single source of truth from SITE.url (trailing slash trimmed). */
 const SITE_URL = SITE.url.replace(/\/$/, "");
-const DEFAULT_TITLE = "rEBOOtBlood — Advanced EBOO & Plasmapheresis Blood Therapy";
+const DEFAULT_TITLE = "rEBOOtBlood — Advanced EBO3 / EBOO Blood Therapy";
 const DEFAULT_DESCRIPTION =
-  "EBO3 / EBOO ozone blood therapy and therapeutic plasmapheresis to modulate inflammation, support immunity, and advance whole-body wellness.";
+  "EBO3 / EBOO ozone blood therapy to modulate inflammation, support immunity, and advance whole-body wellness.";
 /** Default social share image (absolute URL) used when a page provides none. */
 const DEFAULT_OG_IMAGE = `${SITE_URL}${ASSETS.heroAbstract}`;
 
