@@ -116,7 +116,7 @@ const CONDITIONS = [
 
 const VOLUMES = EBO3_VOLUME_TIERS;
 
-const money = (n: number) => `$${n.toLocaleString()}`;
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 const AFTERCARE = [
   { title: "First few hours", body: "Plan to rest. Mild fatigue, lightheadedness, or a slight headache can occur as your body responds — this is usually short-lived." },
@@ -502,8 +502,8 @@ export default function Eboo() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               { name: "Single Session", price: vol.single, per: "per session", points: [`One full ${vol.key} EBO3 session`, "Pre-session safety screening", "In-session monitoring"], featured: false },
-              { name: "Package of 3", price: vol.pkg3, per: `${money(Math.round(vol.pkg3 / 3))} / session`, points: [`Three ${vol.key} EBO3 sessions`, "Progress check-ins", "Best for an initial protocol"], featured: true },
-              { name: "Package of 6", price: vol.pkg6, per: `${money(Math.round(vol.pkg6 / 6))} / session`, points: [`Six ${vol.key} EBO3 sessions`, "Comprehensive protocol", "Maximum value per session"], featured: false },
+              { name: "Package of 3", price: vol.pkg3, per: `${money(vol.pkg3 / 3)} / session`, points: [`Three ${vol.key} EBO3 sessions`, "Progress check-ins", "Best for an initial protocol"], featured: true },
+              { name: "Package of 6", price: vol.pkg6, per: `${money(vol.pkg6 / 6)} / session`, points: [`Six ${vol.key} EBO3 sessions`, "Comprehensive protocol", "Maximum value per session"], featured: false },
             ].map((p) => (
               <div
                 key={p.name}

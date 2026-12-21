@@ -1,41 +1,38 @@
-# One-shot, idempotent edit: remove the plasmapheresis-tpe article and all
-# plasmapheresis references from client/src/lib/learn.ts. The file is too
-# large to push through the editing tools in use, so the edit ships as this
-# deterministic script, run once by .github/workflows/edit-learn.yml.
-# The result is verified against a known sha256 before anything is written.
-import hashlib, sys
+#!/usr/bin/env python3
+"""One-shot deterministic edit for client/src/lib/learn.ts (too large for the
+GitHub connector's per-call cap, so it is edited on GitHub by the edit-learn
+Actions workflow running this script).
 
-PATH = sys.argv[1] if len(sys.argv) > 1 else "client/src/lib/learn.ts"
-EXPECTED = "4b8cffd0c9d75cdfbd1b311753e9661ddb278ab11e4e8d28d06314c2c25bb6c8"
+Current edit: update pricing copy — single sessions now start at $1,250.
+Replaces 'start around $1,000' with 'start around $1,250' (2 occurrences).
+Idempotent: exits 0 without writing if the file already matches AFTER_SHA.
+"""
+import hashlib
+import pathlib
+import sys
 
-s = open(PATH, encoding="utf-8").read()
+PATH = pathlib.Path("client/src/lib/learn.ts")
+BEFORE_SHA = "4b8cffd0c9d75cdfbd1b311753e9661ddb278ab11e4e8d28d06314c2c25bb6c8"
+AFTER_SHA = "f944a9b76bcd320bb98ee26fc1cc713aa61354eb50ff8931f4166a070dd23215"
+OLD = "start around $1,000"
+NEW = "start around $1,250"
+EXPECTED_COUNT = 2
 
-if hashlib.sha256(s.encode()).hexdigest() == EXPECTED:
-    print("learn.ts already updated - nothing to do.")
+data = PATH.read_text(encoding="utf-8")
+sha = hashlib.sha256(data.encode("utf-8")).hexdigest()
+if sha == AFTER_SHA:
+    print("learn.ts already updated; nothing to do")
     sys.exit(0)
-
-start = s.index('  {\n    slug: "plasmapheresis-tpe"')
-end = s.index('  {\n    slug: "eboo-comparison-guide"')
-s = s[:start] + s[end:]
-
-reps = [
-    ('related: ["uvbi-ultraviolet-blood-irradiation", "eboo-comparison-guide", "plasmapheresis-tpe"],',
-     'related: ["uvbi-ultraviolet-blood-irradiation", "eboo-comparison-guide"],'),
-    ('related: ["ebo3-eboo-blood-therapy", "uvbi-ultraviolet-blood-irradiation", "plasmapheresis-tpe"],',
-     'related: ["ebo3-eboo-blood-therapy", "uvbi-ultraviolet-blood-irradiation"],'),
-    ('related: ["ebo3-eboo-blood-therapy", "plasmapheresis-tpe"],',
-     'related: ["ebo3-eboo-blood-therapy"],'),
-    (' Plasmapheresis is different again: it removes and replaces plasma rather than treating the blood in place.',
-     ''),
-]
-for old, new in reps:
-    assert old in s, "missing: " + old[:60]
-    s = s.replace(old, new)
-
-got = hashlib.sha256(s.encode()).hexdigest()
-if got != EXPECTED:
-    print("sha mismatch after edit: " + got)
+if sha != BEFORE_SHA:
+    print(f"unexpected learn.ts sha256 {sha}; refusing to edit")
     sys.exit(1)
-
-open(PATH, "w", encoding="utf-8").write(s)
-print("learn.ts updated and verified (" + got + ").")
+count = data.count(OLD)
+if count != EXPECTED_COUNT:
+    print(f"expected {EXPECTED_COUNT} occurrences of {OLD!r}, found {count}")
+    sys.exit(1)
+out = data.replace(OLD, NEW)
+if hashlib.sha256(out.encode("utf-8")).hexdigest() != AFTER_SHA:
+    print("post-edit sha mismatch; refusing to write")
+    sys.exit(1)
+PATH.write_text(out, encoding="utf-8")
+print("updated learn.ts pricing copy")

@@ -18,7 +18,7 @@ import { ASSETS, SITE, EBO3_VOLUME_TIERS } from "@/lib/site";
 import { useTierCta } from "@/hooks/useTierCta";
 import { useSeo } from "@/hooks/useSeo";
 
-const money = (n: number) => `$${n.toLocaleString()}`;
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 const HERO_CONDITIONS = [
   "Long COVID",

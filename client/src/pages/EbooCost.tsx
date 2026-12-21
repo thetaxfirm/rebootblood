@@ -14,7 +14,7 @@ import ContactSection from "@/components/site/ContactSection";
 import { useSeo, buildFaqJsonLd } from "@/hooks/useSeo";
 import { ASSETS, EBO3_VOLUME_TIERS } from "@/lib/site";
 
-const money = (n: number) => `$${n.toLocaleString()}`;
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 const INCLUDED = [
   "Pre-treatment consultation and screening review",
@@ -27,7 +27,7 @@ const INCLUDED = [
 const COST_FAQS = [
   {
     q: "How much does EBOO therapy cost in Las Vegas?",
-    a: "EBOO / EBO3 sessions are priced by treated blood volume: a single 3L session starts at $1,000, 4.5L at $1,250, and 6L at $1,500. Packages of 3 or 6 sessions lower the per-session cost. Final pricing is confirmed during your consultation.",
+    a: "EBOO / EBO3 sessions are priced by treated blood volume: a single 3L session starts at $1,250, 4.5L at $1,750, and 6L at $2,000. Packages of 3 save 15% and packages of 6 save 20% off the single-session rate. Final pricing is confirmed during your consultation.",
   },
   {
     q: "Is EBOO therapy covered by insurance?",
@@ -129,7 +129,7 @@ export default function EbooCost() {
             </table>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Package prices reflect the total for the full series.
+            Package prices reflect the total for the full series — packages of 3 save 15% and packages of 6 save 20% off the single-session rate.
           </p>
         </div>
       </section>
